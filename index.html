@@ -1913,12 +1913,29 @@ body::before {
 }
 
 /* ─── RESPONSIVE ─────────────────────────────────────────────── */
-@media (max-width: 600px) {
-  .demo-bar-text span { display: none; }
-  .demo-bar-inner { padding: 10px 16px; gap: 12px; }
-  .demo-tab { padding: 7px 12px; font-size: 12px; }
+@media (max-width: 768px) {
+  /* Demo bar: stack vertically, tabs on bottom */
+  .demo-bar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 16px;
+    gap: 8px;
+  }
+  .demo-bar-info { width: 100%; }
+  .demo-bar-tabs { width: 100%; justify-content: stretch; }
+  .demo-tab { flex: 1; justify-content: center; padding: 7px 8px; font-size: 12px; }
   .view-mobile { padding: 16px 0 24px; }
   .ap-stats { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  /* Very small: hide description, keep badge + title on one line */
+  .demo-bar-text span { display: none; }
+  .demo-bar-info { gap: 8px; }
+  .demo-badge { font-size: 9px; padding: 2px 6px; }
+  .demo-bar-text strong { font-size: 12px; }
+  /* Tabs: icons only */
+  .demo-tab svg { width: 15px; height: 15px; }
+  .demo-tab { font-size: 11px; gap: 4px; padding: 6px 4px; }
 }
 @media (max-width: 430px) {
   body { background: var(--bg2); }
@@ -2136,7 +2153,7 @@ body::before {
       <span class="demo-badge">PROTOTYP</span>
       <div class="demo-bar-text">
         <strong>SPO — Aplikacja biletów miejskich</strong>
-        <span>Interaktywny prototyp UX. Możesz eksplorować przepływy aplikacji oraz panel administracyjny. Żadne dane nie są zapisywane.</span>
+        <span>Interaktywny prototyp UX &nbsp;·&nbsp; <span style="color:var(--accent);font-weight:700;">🔒 żadne wprowadzone dane nie są zapisywane.</span></span>
       </div>
     </div>
     <div class="demo-bar-tabs">
